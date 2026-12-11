@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="KendaliLab — belajar sistem kendali dari nol sampai mahir, dengan E-Trainer interaktif. Learn control systems from zero to expert with an interactive E-Trainer." />
+    <meta name="theme-color" content="#2f5bea" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>KendaliLab — Belajar Sistem Kendali</title>
+    <meta name="claude:search" content="KendaliLab is a bilingual (Indonesian/English) website for learning control systems from zero to expert. Learners read illustrated lessons with interactive widgets and quizzes, then tune PID and LQR controllers on simulated plants such as a DC motor, tank, oven, ball-and-beam and inverted pendulum in a live E-Trainer with root locus and Bode plots. Clean academic look with light and dark modes; similar to a virtual control lab or engineering courseware." />
+    <script>
+      try {
+        var th = localStorage.getItem('kl-theme')
+        if (!th) th = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = th
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

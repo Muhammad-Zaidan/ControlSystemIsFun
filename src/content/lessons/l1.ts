@@ -1,0 +1,186 @@
+import type { Lesson } from '../types'
+
+export const l1: Lesson[] = [
+  {
+    id: 'l1-1',
+    title: { id: 'Bilangan kompleks dan bidang-s', en: 'Complex numbers and the s-plane' },
+    summary: { id: 'Satu titik di bidang kompleks = satu “gaya hidup” sinyal: meluruh, tumbuh, atau berosilasi.', en: 'One point in the complex plane = one signal “lifestyle”: decaying, growing or oscillating.' },
+    minutes: 15,
+    objectives: [
+      { id: 'Menulis bilangan kompleks dalam bentuk kartesian dan polar', en: 'Write complex numbers in Cartesian and polar form' },
+      { id: 'Menjelaskan arti $e^{st}$ untuk $s=\\sigma+j\\omega$', en: 'Explain the meaning of $e^{st}$ for $s=\\sigma+j\\omega$' },
+      { id: 'Membaca posisi titik di bidang-s sebagai perilaku sinyal', en: 'Read a point’s position in the s-plane as signal behaviour' },
+    ],
+    blocks: [
+      { t: 'p', c: { id: 'Bilangan kompleks $s=\\sigma+j\\omega$ terdiri dari bagian real $\\sigma$ dan imajiner $\\omega$, dengan $j^2=-1$ (insinyur memakai $j$ karena $i$ sudah dipakai untuk arus). Ia bisa digambar sebagai titik pada bidang, atau ditulis dalam bentuk polar:', en: 'A complex number $s=\\sigma+j\\omega$ has a real part $\\sigma$ and an imaginary part $\\omega$, with $j^2=-1$ (engineers use $j$ because $i$ means current). It can be drawn as a point in a plane, or written in polar form:' } },
+      { t: 'math', tex: 's = \\sigma + j\\omega = r\\,e^{j\\varphi},\\qquad r=\\sqrt{\\sigma^2+\\omega^2},\\quad \\varphi=\\operatorname{atan2}(\\omega,\\sigma)' },
+      { t: 'p', c: { id: 'Kunci yang menghubungkan bilangan kompleks dengan sinyal fisik adalah **rumus Euler**:', en: 'The key linking complex numbers to physical signals is **Euler’s formula**:' } },
+      { t: 'math', tex: 'e^{st}=e^{(\\sigma+j\\omega)t}=\\underbrace{e^{\\sigma t}}_{\\text{amplop / envelope}}\\;\\underbrace{(\\cos\\omega t + j\\sin\\omega t)}_{\\text{osilasi / oscillation}}' },
+      { t: 'key', c: { id: '**Bagian real** $\\sigma$ menentukan apakah sinyal meluruh ($\\sigma<0$) atau tumbuh ($\\sigma>0$). **Bagian imajiner** $\\omega$ menentukan seberapa cepat ia berosilasi. Seluruh teori kestabilan bertumpu pada fakta sederhana ini.', en: 'The **real part** $\\sigma$ decides whether the signal decays ($\\sigma<0$) or grows ($\\sigma>0$). The **imaginary part** $\\omega$ decides how fast it oscillates. All of stability theory rests on this simple fact.' } },
+      { t: 'widget', name: 'splane', caption: { id: 'Seret titik s. Kiri = meluruh (stabil), kanan = tumbuh (tidak stabil), sumbu imajiner = osilasi abadi.', en: 'Drag the point s. Left = decays (stable), right = grows (unstable), imaginary axis = everlasting oscillation.' } },
+      { t: 'analogy', c: { id: 'Bayangkan bidang-s sebagai peta “kepribadian” gerakan. Semakin ke kiri, semakin “kalem” (cepat tenang). Semakin ke atas, semakin “gelisah” (berosilasi cepat). Masuk ke sisi kanan berarti “meledak”.', en: 'Think of the s-plane as a map of motion “personalities”. Further left = calmer (settles quickly). Further up = more restless (oscillates faster). Crossing to the right means “explodes”.' } },
+      { t: 'example', title: { id: 'Contoh', en: 'Example' }, steps: [
+        { id: '$s=-2$: sinyal $e^{-2t}$ meluruh tanpa osilasi; setelah $t=2$ s tinggal $e^{-4}\\approx1.8\\%$.', en: '$s=-2$: the signal $e^{-2t}$ decays without oscillation; after $t=2$ s only $e^{-4}\\approx1.8\\%$ remains.' },
+        { id: '$s=-1\\pm j5$: sinyal $e^{-t}\\cos 5t$ berosilasi pada 5 rad/s (≈ 0,8 Hz) dan meluruh.', en: '$s=-1\\pm j5$: the signal $e^{-t}\\cos 5t$ oscillates at 5 rad/s (≈ 0.8 Hz) and decays.' },
+        { id: '$s=+0{,}5$: sinyal $e^{0.5t}$ berlipat dua setiap $\\ln2/0.5\\approx1.4$ s — tidak stabil.', en: '$s=+0.5$: the signal $e^{0.5t}$ doubles every $\\ln2/0.5\\approx1.4$ s — unstable.' },
+      ] },
+    ],
+    quiz: [
+      {
+        q: { id: 'Sinyal dengan $s=-3+j4$ akan…', en: 'A signal with $s=-3+j4$ will…' },
+        options: [{ id: 'Berosilasi dan meluruh', en: 'Oscillate and decay' }, { id: 'Berosilasi dan tumbuh', en: 'Oscillate and grow' }, { id: 'Meluruh tanpa osilasi', en: 'Decay without oscillation' }],
+        answer: 0,
+        explain: { id: 'σ = −3 < 0 → meluruh; ω = 4 ≠ 0 → berosilasi.', en: 'σ = −3 < 0 → decays; ω = 4 ≠ 0 → oscillates.' },
+      },
+      {
+        q: { id: 'Berapa modulus $|3+j4|$?', en: 'What is the modulus $|3+j4|$?' },
+        options: ['5', '7', '1'],
+        answer: 0,
+        explain: { id: '√(3² + 4²) = 5.', en: '√(3² + 4²) = 5.' },
+      },
+    ],
+  },
+  {
+    id: 'l1-2',
+    title: { id: 'Persamaan diferensial: bahasa dinamika', en: 'Differential equations: the language of dynamics' },
+    summary: { id: 'Mengapa sistem fisik punya “memori”, dan bagaimana persamaan orde satu menjelaskan ribuan fenomena.', en: 'Why physical systems have “memory”, and how one first-order equation explains thousands of phenomena.' },
+    minutes: 15,
+    objectives: [
+      { id: 'Menurunkan persamaan diferensial orde satu dari neraca (energi/massa)', en: 'Derive a first-order ODE from a balance (energy/mass)' },
+      { id: 'Menjelaskan arti konstanta waktu τ dan penguatan K', en: 'Explain the meaning of the time constant τ and gain K' },
+      { id: 'Menyelesaikan respons step orde satu', en: 'Solve the first-order step response' },
+    ],
+    blocks: [
+      { t: 'p', c: { id: 'Sistem fisik tidak berubah seketika: air di tangki butuh waktu untuk naik, kopi butuh waktu untuk dingin. Mereka **menyimpan energi atau massa**. Persamaan yang menghubungkan *laju perubahan* dengan keadaan sekarang disebut **persamaan diferensial**.', en: 'Physical systems do not change instantly: water in a tank takes time to rise, coffee takes time to cool. They **store energy or mass**. An equation relating the *rate of change* to the present state is a **differential equation**.' } },
+      { t: 'example', title: { id: 'Menurunkan model secangkir kopi', en: 'Deriving a model of a cup of coffee' }, steps: [
+        { id: 'Neraca energi: laju perubahan panas tersimpan = panas masuk − panas keluar.', en: 'Energy balance: rate of change of stored heat = heat in − heat out.' },
+        { id: 'Panas tersimpan $= C\\,T$ (kapasitas panas × suhu). Panas keluar ke udara $= (T-T_a)/R$ (hukum pendinginan Newton).', en: 'Stored heat $= C\\,T$ (heat capacity × temperature). Heat lost to air $= (T-T_a)/R$ (Newton’s law of cooling).' },
+        { id: 'Jadi $C\\dot T = q_{in} - (T-T_a)/R$. Kalikan $R$: $\\;RC\\,\\dot T + T = R\\,q_{in} + T_a$.', en: 'So $C\\dot T = q_{in} - (T-T_a)/R$. Multiply by $R$: $\\;RC\\,\\dot T + T = R\\,q_{in} + T_a$.' },
+        { id: 'Inilah bentuk baku **orde satu**: $\\tau\\dot y + y = K u$ dengan $\\tau = RC$ dan $K = R$.', en: 'This is the standard **first-order** form: $\\tau\\dot y + y = K u$ with $\\tau = RC$ and $K = R$.' },
+      ] },
+      { t: 'math', tex: '\\tau\\,\\dot y(t) + y(t) = K\\,u(t)\\quad\\xrightarrow{\\;u=\\text{step } A\\;}\\quad y(t)=K A\\left(1-e^{-t/\\tau}\\right)' },
+      { t: 'widget', name: 'firstorder', caption: { id: 'Pada t = τ, keluaran mencapai 63,2% nilai akhir; pada t = 4τ mencapai 98%.', en: 'At t = τ the output reaches 63.2% of its final value; at t = 4τ it reaches 98%.' } },
+      { t: 'key', c: { id: '**K** (penguatan statis) menjawab “berapa jauh?” — nilai akhir per satuan masukan. **τ** (konstanta waktu) menjawab “berapa cepat?”. Dua angka ini cukup untuk menggambarkan sangat banyak proses industri.', en: '**K** (static gain) answers “how far?” — final value per unit input. **τ** (time constant) answers “how fast?”. These two numbers describe a huge number of industrial processes.' } },
+      { t: 'table', head: [{ id: 'Sistem', en: 'System' }, { id: 'Penyimpan', en: 'Storage' }, 'τ'], rows: [
+        [{ id: 'Rangkaian RC', en: 'RC circuit' }, { id: 'Muatan kapasitor', en: 'Capacitor charge' }, '$RC$'],
+        [{ id: 'Tangki air (linear)', en: 'Water tank (linear)' }, { id: 'Volume air', en: 'Water volume' }, '$A R_h$'],
+        [{ id: 'Benda dipanaskan', en: 'Heated body' }, { id: 'Energi panas', en: 'Thermal energy' }, '$C R_{th}$'],
+        [{ id: 'Motor DC (mekanik)', en: 'DC motor (mechanical)' }, { id: 'Energi kinetik rotor', en: 'Rotor kinetic energy' }, '$J/b_{eff}$'],
+      ] },
+      { t: 'code', lang: 'c', caption: { id: 'Menyimulasikan orde satu di mikrokontroler (Euler maju)', en: 'Simulating a first-order system on a microcontroller (forward Euler)' }, code: `// tau*dy/dt + y = K*u   ->   y[k+1] = y[k] + Ts/tau * (K*u[k] - y[k])\nfloat y = 0.0f;\nconst float K = 2.0f, tau = 0.5f, Ts = 0.01f;   // Ts << tau !\nvoid step_model(float u) {\n  y += Ts / tau * (K * u - y);\n}\n// The same line is a digital low-pass filter for noisy sensors.` },
+    ],
+    quiz: [
+      {
+        q: { id: 'Sistem orde satu dengan τ = 2 s diberi step. Kapan keluaran ≈ 98% nilai akhir?', en: 'A first-order system with τ = 2 s gets a step. When is the output ≈ 98% of final?' },
+        options: ['2 s', '4 s', '8 s'],
+        answer: 2,
+        explain: { id: '1 − e⁻⁴ ≈ 0,98 → t = 4τ = 8 s.', en: '1 − e⁻⁴ ≈ 0.98 → t = 4τ = 8 s.' },
+      },
+      {
+        q: { id: 'Jika K = 3 dan masukan step 2, nilai akhir keluaran adalah…', en: 'If K = 3 and the input step is 2, the final output is…' },
+        options: ['1.5', '6', '5'],
+        answer: 1,
+        explain: { id: 'y(∞) = K·A = 3·2 = 6.', en: 'y(∞) = K·A = 3·2 = 6.' },
+      },
+    ],
+  },
+  {
+    id: 'l1-3',
+    title: { id: 'Transformasi Laplace', en: 'The Laplace transform' },
+    summary: { id: 'Mesin yang mengubah kalkulus menjadi aljabar — alat kerja utama insinyur kendali klasik.', en: 'The machine that turns calculus into algebra — the main tool of classical control engineers.' },
+    minutes: 20,
+    objectives: [
+      { id: 'Menggunakan tabel pasangan dan sifat-sifat Laplace', en: 'Use the table of Laplace pairs and properties' },
+      { id: 'Menyelesaikan persamaan diferensial linear lewat Laplace', en: 'Solve linear ODEs via Laplace' },
+      { id: 'Memakai teorema nilai akhir', en: 'Apply the final value theorem' },
+    ],
+    blocks: [
+      { t: 'p', c: { id: 'Transformasi Laplace memetakan fungsi waktu $f(t)$ ke fungsi frekuensi kompleks $F(s)$:', en: 'The Laplace transform maps a time function $f(t)$ to a complex-frequency function $F(s)$:' } },
+      { t: 'math', tex: 'F(s)=\\mathcal{L}\\{f(t)\\}=\\int_{0}^{\\infty} f(t)\\,e^{-st}\\,dt' },
+      { t: 'analogy', c: { id: 'Logaritma mengubah perkalian menjadi penjumlahan sehingga hitungan lebih mudah. Laplace melakukan hal serupa: **turunan menjadi perkalian dengan s**, sehingga persamaan diferensial menjadi persamaan aljabar biasa.', en: 'Logarithms turn multiplication into addition to make arithmetic easier. Laplace does something similar: **differentiation becomes multiplication by s**, so differential equations become ordinary algebraic equations.' } },
+      { t: 'h', c: { id: 'Tabel pasangan yang paling sering dipakai', en: 'The most-used transform pairs' } },
+      { t: 'table', head: ['$f(t),\\ t\\ge0$', '$F(s)$', { id: 'Arti', en: 'Meaning' }], rows: [
+        ['$\\delta(t)$', '$1$', { id: 'impuls (pukulan sesaat)', en: 'impulse (a sudden hit)' }],
+        ['$1$', '$\\dfrac{1}{s}$', { id: 'step satuan', en: 'unit step' }],
+        ['$t$', '$\\dfrac{1}{s^2}$', { id: 'ramp', en: 'ramp' }],
+        ['$e^{-at}$', '$\\dfrac{1}{s+a}$', { id: 'peluruhan eksponensial', en: 'exponential decay' }],
+        ['$\\sin\\omega t$', '$\\dfrac{\\omega}{s^2+\\omega^2}$', { id: 'sinus', en: 'sine' }],
+        ['$\\cos\\omega t$', '$\\dfrac{s}{s^2+\\omega^2}$', { id: 'kosinus', en: 'cosine' }],
+        ['$e^{-at}\\sin\\omega t$', '$\\dfrac{\\omega}{(s+a)^2+\\omega^2}$', { id: 'osilasi teredam', en: 'damped oscillation' }],
+      ] },
+      { t: 'h', c: { id: 'Sifat-sifat penting', en: 'Key properties' } },
+      { t: 'table', head: [{ id: 'Sifat', en: 'Property' }, { id: 'Domain waktu', en: 'Time domain' }, { id: 'Domain s', en: 's-domain' }], rows: [
+        [{ id: 'Linearitas', en: 'Linearity' }, '$a f + b g$', '$aF + bG$'],
+        [{ id: 'Turunan', en: 'Derivative' }, '$\\dot f(t)$', '$sF(s) - f(0)$'],
+        [{ id: 'Integral', en: 'Integral' }, '$\\int_0^t f\\,d\\tau$', '$F(s)/s$'],
+        [{ id: 'Tunda waktu', en: 'Time delay' }, '$f(t-\\theta)$', '$e^{-\\theta s}F(s)$'],
+        [{ id: 'Nilai akhir', en: 'Final value' }, '$\\lim_{t\\to\\infty} f(t)$', '$\\lim_{s\\to0} sF(s)$'],
+      ] },
+      { t: 'example', title: { id: 'Contoh lengkap: respons step orde satu', en: 'Worked example: first-order step response' }, steps: [
+        { id: 'Model: $\\tau\\dot y + y = K u$, kondisi awal nol, $u$ = step $A$ → $U(s)=A/s$.', en: 'Model: $\\tau\\dot y + y = K u$, zero initial conditions, $u$ = step $A$ → $U(s)=A/s$.' },
+        { id: 'Transformasi: $\\tau s Y + Y = K U$ → $Y(s)=\\dfrac{K}{\\tau s+1}\\cdot\\dfrac{A}{s}$.', en: 'Transform: $\\tau s Y + Y = K U$ → $Y(s)=\\dfrac{K}{\\tau s+1}\\cdot\\dfrac{A}{s}$.' },
+        { id: 'Pecahan parsial: $\\dfrac{KA}{s(\\tau s+1)} = \\dfrac{KA}{s} - \\dfrac{KA}{s+1/\\tau}$.', en: 'Partial fractions: $\\dfrac{KA}{s(\\tau s+1)} = \\dfrac{KA}{s} - \\dfrac{KA}{s+1/\\tau}$.' },
+        { id: 'Balik dengan tabel: $y(t)=KA\\,(1-e^{-t/\\tau})$. ✔ Sama dengan bab sebelumnya.', en: 'Invert with the table: $y(t)=KA\\,(1-e^{-t/\\tau})$. ✔ Same as the previous lesson.' },
+        { id: 'Cek dengan teorema nilai akhir: $\\lim_{s\\to0} s\\,Y(s) = \\lim_{s\\to0} \\dfrac{KA}{\\tau s+1} = KA$. ✔', en: 'Check with the final value theorem: $\\lim_{s\\to0} s\\,Y(s) = \\lim_{s\\to0} \\dfrac{KA}{\\tau s+1} = KA$. ✔' },
+      ] },
+      { t: 'warn', c: { id: 'Teorema nilai akhir hanya sah jika semua kutub $sY(s)$ berada di setengah bidang kiri. Untuk sistem tidak stabil atau berosilasi abadi, teorema ini memberikan jawaban yang **salah**.', en: 'The final value theorem is only valid if all poles of $sY(s)$ are in the left half-plane. For unstable or forever-oscillating systems it gives a **wrong** answer.' } },
+    ],
+    quiz: [
+      {
+        q: { id: 'Transformasi Laplace dari $\\dot y(t)$ dengan $y(0)=0$ adalah…', en: 'The Laplace transform of $\\dot y(t)$ with $y(0)=0$ is…' },
+        options: ['$Y(s)/s$', '$sY(s)$', '$s^2Y(s)$'],
+        answer: 1,
+        explain: { id: 'Turunan ↔ perkalian dengan s (dikurangi kondisi awal).', en: 'Derivative ↔ multiplication by s (minus the initial condition).' },
+      },
+      {
+        q: { id: 'Nilai akhir dari $Y(s)=\\dfrac{10}{s(s+5)}$ adalah…', en: 'The final value of $Y(s)=\\dfrac{10}{s(s+5)}$ is…' },
+        options: ['10', '2', '0'],
+        answer: 1,
+        explain: { id: 'lim s→0 of s·Y = 10/5 = 2.', en: 'lim s→0 of s·Y = 10/5 = 2.' },
+      },
+    ],
+  },
+  {
+    id: 'l1-4',
+    title: { id: 'Fungsi alih, kutub, dan zero', en: 'Transfer functions, poles and zeros' },
+    summary: { id: 'Satu pecahan rasional yang merangkum seluruh perilaku sistem linear — dan cara membacanya dari peta kutub.', en: 'One rational fraction summarising the whole behaviour of a linear system — and how to read it from the pole map.' },
+    minutes: 18,
+    objectives: [
+      { id: 'Mendefinisikan fungsi alih G(s) = Y(s)/U(s)', en: 'Define the transfer function G(s) = Y(s)/U(s)' },
+      { id: 'Menghitung kutub dan zero', en: 'Compute poles and zeros' },
+      { id: 'Memprediksi bentuk respons dari letak kutub', en: 'Predict the shape of the response from pole locations' },
+    ],
+    blocks: [
+      { t: 'p', c: { id: 'Untuk sistem linear dengan kondisi awal nol, rasio transformasi keluaran terhadap masukan **tidak bergantung pada masukannya**. Rasio itu disebut **fungsi alih**:', en: 'For a linear system with zero initial conditions, the ratio of the output transform to the input transform **does not depend on the input**. That ratio is the **transfer function**:' } },
+      { t: 'math', tex: 'G(s)=\\frac{Y(s)}{U(s)}=\\frac{b_m s^m+\\dots+b_1 s+b_0}{a_n s^n+\\dots+a_1 s+a_0}=K\\,\\frac{(s-z_1)\\cdots(s-z_m)}{(s-p_1)\\cdots(s-p_n)}' },
+      { t: 'list', items: [
+        { id: '**Kutub** $p_i$: akar penyebut. Menentukan *mode alami* sistem — setiap kutub menyumbang suku $e^{p_i t}$ pada respons. **Kutub menentukan kestabilan.**', en: '**Poles** $p_i$: roots of the denominator. They set the system’s *natural modes* — each pole contributes a term $e^{p_i t}$ to the response. **Poles decide stability.**' },
+        { id: '**Zero** $z_i$: akar pembilang. Mengatur *seberapa besar* tiap mode muncul — bisa menambah overshoot atau menimbulkan undershoot.', en: '**Zeros** $z_i$: roots of the numerator. They set *how strongly* each mode appears — they can add overshoot or cause undershoot.' },
+        { id: '**Orde** $n$: jumlah kutub = jumlah penyimpan energi independen.', en: '**Order** $n$: the number of poles = the number of independent energy stores.' },
+      ] },
+      { t: 'widget', name: 'polezero', caption: { id: 'Seret kutub (×) dan zero (○). Perhatikan: kutub di kanan → respons meledak; kutub kompleks → osilasi; zero di kanan → respons awalnya berlawanan arah (non-minimum phase).', en: 'Drag the poles (×) and zero (○). Note: poles on the right → the response blows up; complex poles → oscillation; a right-half-plane zero → the response initially goes the wrong way (non-minimum phase).' } },
+      { t: 'key', c: { id: 'Sistem linear **stabil** jika dan hanya jika **semua kutubnya berada di setengah bidang kiri** ($\\operatorname{Re}\\,p_i<0$). Ini definisi yang akan Anda pakai di seluruh kursus.', en: 'A linear system is **stable** if and only if **all its poles lie in the left half-plane** ($\\operatorname{Re}\\,p_i<0$). This is the definition used throughout the course.' } },
+      { t: 'example', title: { id: 'Contoh', en: 'Example' }, steps: [
+        { id: '$G(s)=\\dfrac{2(s+3)}{s^2+4s+13}$.', en: '$G(s)=\\dfrac{2(s+3)}{s^2+4s+13}$.' },
+        { id: 'Zero: $s=-3$. Kutub: $s^2+4s+13=0 \\Rightarrow s=-2\\pm j3$.', en: 'Zero: $s=-3$. Poles: $s^2+4s+13=0 \\Rightarrow s=-2\\pm j3$.' },
+        { id: 'Kutub kompleks dengan bagian real −2: respons berosilasi pada 3 rad/s dan meluruh dengan $e^{-2t}$ (tenang dalam ≈ 4/2 = 2 s).', en: 'Complex poles with real part −2: the response oscillates at 3 rad/s and decays like $e^{-2t}$ (settles in ≈ 4/2 = 2 s).' },
+        { id: 'Penguatan DC: $G(0)=2\\cdot3/13\\approx0.46$.', en: 'DC gain: $G(0)=2\\cdot3/13\\approx0.46$.' },
+      ] },
+      { t: 'trainer', plant: 'mass-spring', c: { id: 'Buka tab **Pole–zero** dan **Model** di E-Trainer: fungsi alih plant dan kutub loop tertutup dihitung langsung dari parameter fisik.', en: 'Open the **Pole–zero** and **Model** tabs in the E-Trainer: the plant transfer function and closed-loop poles are computed directly from physical parameters.' } },
+    ],
+    quiz: [
+      {
+        q: { id: 'Kutub $G(s)=\\dfrac{1}{(s+1)(s-2)}$ adalah…', en: 'The poles of $G(s)=\\dfrac{1}{(s+1)(s-2)}$ are…' },
+        options: ['−1, 2', '1, −2', { id: 'tidak ada', en: 'none' }],
+        answer: 0,
+        explain: { id: 'Akar penyebut: s = −1 dan s = 2. Karena ada kutub di +2, sistem tidak stabil.', en: 'Denominator roots: s = −1 and s = 2. Because of the pole at +2, the system is unstable.' },
+      },
+      {
+        q: { id: 'Apa yang menentukan kestabilan sistem linear?', en: 'What determines the stability of a linear system?' },
+        options: [{ id: 'Letak zero', en: 'Zero locations' }, { id: 'Letak kutub', en: 'Pole locations' }, { id: 'Penguatan DC', en: 'DC gain' }],
+        answer: 1,
+        explain: { id: 'Setiap kutub menghasilkan mode e^{pt}; mode itu meluruh hanya bila Re(p) < 0.', en: 'Each pole gives a mode e^{pt}; that mode decays only if Re(p) < 0.' },
+      },
+    ],
+  },
+]
